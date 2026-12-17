@@ -1,0 +1,283 @@
+{
+  "schema_version": "1.0.0",
+  "is_illustrative_example": true,
+  "note": "Illustrative synthetic deck plan conforming to references/deck_plan_schema.json; not a formal test output.",
+  "deck_meta": {
+    "case_id": "illustrative_sample_001",
+    "title": "Adaptive Block Pruning for Long-Context Transformers",
+    "subtitle": "Illustrative Synthetic Paper Walkthrough",
+    "authors": [
+      "A. Researcher",
+      "B. Collaborator"
+    ],
+    "audience": "Conference research audience",
+    "duration_minutes": 5,
+    "mode": "create_from_template",
+    "language": "en",
+    "output_format": "pptx",
+    "target_slide_count": 5
+  },
+  "slides": [
+    {
+      "slide_index": 0,
+      "action": "insert",
+      "role": "title",
+      "layout_index": 0,
+      "layout_name": "Title Slide",
+      "assertion_headline": "Adaptive Block Pruning Cuts 64K Prefill Latency by 38%",
+      "subtitle": "A. Researcher, B. Collaborator — Illustrative Synthetic Venue",
+      "bullets": [],
+      "visuals": [],
+      "tables": [],
+      "duration_sec": 40,
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "Abstract",
+          "page": 1,
+          "usage": "supporting_text",
+          "quote": "reduces 64K prefill latency by 38% while preserving baseline F1"
+        }
+      ],
+      "speaker_notes": {
+        "transition": "Welcome everyone; today I will walk through our adaptive block pruning mechanism for long-context models.",
+        "talking_points": [
+          "Standard dense attention wastes substantial compute on low-salience intermediate spans.",
+          "Our goal is lower prefill time without sacrificing downstream accuracy."
+        ],
+        "emphasis_or_conditions": "Synthetic illustrative example matching 5-minute conference pacing.",
+        "qa_backup": "Full experimental conditions appear on Slide 3."
+      }
+    },
+    {
+      "slide_index": 1,
+      "action": "insert",
+      "role": "problem",
+      "layout_index": 1,
+      "layout_name": "Title and Content",
+      "assertion_headline": "Static Sliding Windows Miss Long-Range Dependencies at 64K Tokens",
+      "bullets": [
+        "Dense attention requires 210 ms prefill latency and 28.4 GB HBM at 64K",
+        "Fixed sink windows drop mid-document cues, lowering QA F1 to 71.2%",
+        "Query-aware block selection is needed to retain distant evidence"
+      ],
+      "visuals": [],
+      "tables": [],
+      "duration_sec": 60,
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "1. Introduction",
+          "page": 1,
+          "usage": "supporting_text",
+          "numeric_claims": [
+            {
+              "value_text": "210 ms",
+              "numeric_value": 210,
+              "unit": "ms"
+            },
+            {
+              "value_text": "28.4 GB",
+              "numeric_value": 28.4,
+              "unit": "GB"
+            },
+            {
+              "value_text": "71.2%",
+              "numeric_value": 71.2,
+              "unit": "%"
+            }
+          ]
+        }
+      ],
+      "speaker_notes": {
+        "transition": "Let us start by looking at why existing fixed-window heuristics struggle on long documents.",
+        "talking_points": [
+          "When relevant facts appear near the middle of a 64K prompt, recency-only caches evict them early.",
+          "That eviction explains the drop in multi-hop QA quality compared with exact attention."
+        ],
+        "emphasis_or_conditions": "Baseline measurements reflect zero-shot 64K evaluation prior to fine-tuning.",
+        "qa_backup": "Window size for the fixed baseline is 4K tokens (Section 1, p. 1)."
+      }
+    },
+    {
+      "slide_index": 2,
+      "action": "insert",
+      "role": "method",
+      "layout_index": 3,
+      "layout_name": "Two Content",
+      "assertion_headline": "Lightweight Block Scorer Selects Top-30% Key Blocks Per Head",
+      "bullets": [
+        "Mean-pooled block keys feed a two-layer gate adding 1.5% FLOPs",
+        "Selected key-value blocks stay contiguous for coalesced GPU reads"
+      ],
+      "visuals": [
+        {
+          "figure_id": "fig:1",
+          "asset_path": "/app/work/paper_assets/fig_1.png",
+          "caption": "Fig. 1: Block pruning pipeline (schematic) | Source: p. 2",
+          "source_page": 2,
+          "usage": "context_diagram",
+          "placement": "right"
+        }
+      ],
+      "tables": [],
+      "duration_sec": 75,
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "3. Method",
+          "page": 2,
+          "figure_id": "fig:1",
+          "usage": "context_diagram",
+          "numeric_claims": [
+            {
+              "value_text": "1.5%",
+              "numeric_value": 1.5,
+              "unit": "%"
+            }
+          ]
+        }
+      ],
+      "speaker_notes": {
+        "transition": "Figure 1 illustrates how the scoring gate filters key-value blocks before attention.",
+        "talking_points": [
+          "Instead of scoring individual tokens, we score fixed-size blocks so memory accesses stay aligned.",
+          "Only the top thirty percent of blocks enter the sparse attention kernel."
+        ],
+        "emphasis_or_conditions": "Figure 1 is a schematic architecture diagram; quantitative results follow next.",
+        "qa_backup": "Block size is 64 tokens across all layers (Section 3, p. 2)."
+      }
+    },
+    {
+      "slide_index": 3,
+      "action": "insert",
+      "role": "results",
+      "layout_index": 1,
+      "layout_name": "Title and Content",
+      "assertion_headline": "Block Pruning Matches Dense Accuracy (82.6% F1) at 130 ms Latency",
+      "bullets": [
+        "Retains 82.6% F1 vs 82.4% dense baseline across long-QA benchmarks",
+        "Lowers prefill latency from 210 ms to 130 ms (-38%) and HBM to 16.9 GB"
+      ],
+      "visuals": [],
+      "tables": [
+        {
+          "table_id": "table:1",
+          "caption": "Table 1: 64K Benchmark Comparison | Source: p. 4",
+          "source_page": 4,
+          "headers": [
+            "Method",
+            "Long-QA F1 (%)",
+            "Latency (ms)",
+            "Peak HBM (GB)"
+          ],
+          "rows": [
+            [
+              "Dense Exact",
+              "82.4%",
+              "210 ms",
+              "28.4 GB"
+            ],
+            [
+              "Fixed Window",
+              "71.2%",
+              "125 ms",
+              "15.2 GB"
+            ],
+            [
+              "Adaptive Block Pruning",
+              "82.6%",
+              "130 ms",
+              "16.9 GB"
+            ]
+          ],
+          "highlight_rows": [
+            2
+          ],
+          "note": "Primary 64K split from Table 1 (p. 4); best F1 bolded."
+        }
+      ],
+      "duration_sec": 75,
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "4. Experiments",
+          "page": 4,
+          "table_id": "table:1",
+          "usage": "quantitative_result",
+          "numeric_claims": [
+            {
+              "value_text": "82.6%",
+              "numeric_value": 82.6,
+              "unit": "%"
+            },
+            {
+              "value_text": "130 ms",
+              "numeric_value": 130,
+              "unit": "ms"
+            },
+            {
+              "value_text": "16.9 GB",
+              "numeric_value": 16.9,
+              "unit": "GB"
+            }
+          ]
+        }
+      ],
+      "speaker_notes": {
+        "transition": "Turning to Table 1, our method recovers full dense quality while matching sparse speed.",
+        "talking_points": [
+          "Notice the sharp gap between fixed-window pruning and adaptive selection on accuracy.",
+          "Latency drops by eighty milliseconds while memory falls by more than eleven gigabytes."
+        ],
+        "emphasis_or_conditions": "All rows share identical 7B weights and single-GPU measurement settings.",
+        "qa_backup": "Per-dataset breakdown is provided in Appendix Table A2 (p. 9)."
+      }
+    },
+    {
+      "slide_index": 4,
+      "action": "insert",
+      "role": "conclusion",
+      "layout_index": 1,
+      "layout_name": "Title and Content",
+      "assertion_headline": "Contiguous Block Selection Enables Fast, Auditable 64K Inference",
+      "bullets": [
+        "Delivers 82.6% F1 at 130 ms prefill latency and 16.9 GB HBM",
+        "Limitations: requires 200-step gate calibration on domain shifts"
+      ],
+      "visuals": [],
+      "tables": [],
+      "duration_sec": 50,
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "5. Limitations and Conclusion",
+          "page": 5,
+          "usage": "supporting_text",
+          "numeric_claims": [
+            {
+              "value_text": "82.6%",
+              "numeric_value": 82.6,
+              "unit": "%"
+            },
+            {
+              "value_text": "130 ms",
+              "numeric_value": 130,
+              "unit": "ms"
+            }
+          ]
+        }
+      ],
+      "speaker_notes": {
+        "transition": "To wrap up, adaptive block pruning offers a practical drop-in path for long-context serving.",
+        "talking_points": [
+          "Contiguous block masks avoid irregular scatter-gather penalties on modern accelerators.",
+          "We also note the brief calibration requirement when transferring to specialized code corpora."
+        ],
+        "emphasis_or_conditions": "Calibration updates only gate parameters while keeping backbone weights frozen.",
+        "qa_backup": "Thank you; happy to discuss kernel layout or calibration details."
+      }
+    }
+  ],
+  "global_uncertainty": []
+}

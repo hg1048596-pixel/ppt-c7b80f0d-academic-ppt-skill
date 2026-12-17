@@ -1,0 +1,30 @@
+{
+  "is_illustrative_example": true,
+  "note": "Illustrative synthetic example only; not a formal Harbor case or test output.",
+  "case_id": "illustrative_sample_001",
+  "paper_pdf": "inputs/sample_paper.pdf",
+  "template_pptx": "inputs/institutional_template.pptx",
+  "constraints": {
+    "audience": "Conference research audience",
+    "duration_minutes": 5,
+    "min_slides": 4,
+    "max_slides": 6,
+    "mode": "create_from_template",
+    "language": "en",
+    "output_format": "pptx"
+  },
+  "output_contract": {
+    "pptx_path": "/app/output/presentation.pptx",
+    "required": [
+      "case_id",
+      "status",
+      "pptx_path",
+      "deliverables",
+      "sources",
+      "evidence_map",
+      "speaker_notes_summary",
+      "uncertainty",
+      "change_records"
+    ]
+  }
+}

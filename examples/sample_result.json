@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0.0",
+  "is_illustrative_example": true,
+  "note": "Illustrative synthetic result.json conforming to references/result_contract_schema.json; not a formal test output.",
+  "case_id": "illustrative_sample_001",
+  "status": "completed",
+  "pptx_path": "/app/output/presentation.pptx",
+  "deliverables": {
+    "pptx_path": "/app/output/presentation.pptx",
+    "pdf_path": "/app/output/preview/presentation.pdf",
+    "slide_images": [
+      "/app/output/preview/slide_01.png",
+      "/app/output/preview/slide_02.png",
+      "/app/output/preview/slide_03.png",
+      "/app/output/preview/slide_04.png",
+      "/app/output/preview/slide_05.png"
+    ]
+  },
+  "sources": [
+    {
+      "doc_id": "doc_0",
+      "path": "inputs/sample_paper.pdf",
+      "format": "pdf",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "status": "ok",
+      "extractor_used": "fitz"
+    }
+  ],
+  "evidence_map": [
+    {
+      "slide_index": 0,
+      "role": "title",
+      "assertion_headline": "Adaptive Block Pruning Cuts 64K Prefill Latency by 38%",
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "Abstract",
+          "page": 1,
+          "usage": "supporting_text",
+          "quote": "reduces 64K prefill latency by 38% while preserving baseline F1"
+        }
+      ],
+      "cited_figures": [],
+      "cited_tables": []
+    },
+    {
+      "slide_index": 1,
+      "role": "problem",
+      "assertion_headline": "Static Sliding Windows Miss Long-Range Dependencies at 64K Tokens",
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "1. Introduction",
+          "page": 1,
+          "usage": "supporting_text"
+        }
+      ],
+      "cited_figures": [],
+      "cited_tables": []
+    },
+    {
+      "slide_index": 2,
+      "role": "method",
+      "assertion_headline": "Lightweight Block Scorer Selects Top-30% Key Blocks Per Head",
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "3. Method",
+          "page": 2,
+          "figure_id": "fig:1",
+          "usage": "context_diagram"
+        }
+      ],
+      "cited_figures": [
+        "fig:1"
+      ],
+      "cited_tables": []
+    },
+    {
+      "slide_index": 3,
+      "role": "results",
+      "assertion_headline": "Block Pruning Matches Dense Accuracy (82.6% F1) at 130 ms Latency",
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "4. Experiments",
+          "page": 4,
+          "table_id": "table:1",
+          "usage": "quantitative_result"
+        }
+      ],
+      "cited_figures": [],
+      "cited_tables": [
+        "table:1"
+      ]
+    },
+    {
+      "slide_index": 4,
+      "role": "conclusion",
+      "assertion_headline": "Contiguous Block Selection Enables Fast, Auditable 64K Inference",
+      "evidence": [
+        {
+          "doc_id": "doc_0",
+          "section": "5. Limitations and Conclusion",
+          "page": 5,
+          "usage": "supporting_text"
+        }
+      ],
+      "cited_figures": [],
+      "cited_tables": []
+    }
+  ],
+  "speaker_notes_summary": [
+    {
+      "slide_index": 0,
+      "has_notes": true,
+      "jaccard_with_slide": 0.08,
+      "ngram4_overlap_with_slide": 0.0
+    },
+    {
+      "slide_index": 1,
+      "has_notes": true,
+      "jaccard_with_slide": 0.11,
+      "ngram4_overlap_with_slide": 0.0
+    },
+    {
+      "slide_index": 2,
+      "has_notes": true,
+      "jaccard_with_slide": 0.12,
+      "ngram4_overlap_with_slide": 0.0
+    },
+    {
+      "slide_index": 3,
+      "has_notes": true,
+      "jaccard_with_slide": 0.1,
+      "ngram4_overlap_with_slide": 0.0
+    },
+    {
+      "slide_index": 4,
+      "has_notes": true,
+      "jaccard_with_slide": 0.09,
+      "ngram4_overlap_with_slide": 0.0
+    }
+  ],
+  "validation_summary": {
+    "valid": true,
+    "error_count": 0,
+    "warning_count": 0,
+    "issues": []
+  },
+  "audit_metrics": {
+    "pptx_valid_archive": true,
+    "slide_count": 5,
+    "file_size_bytes": 48210,
+    "overflow_count": 0,
+    "collision_count": 0,
+    "render_status": "rendered_pdf_and_png"
+  },
+  "rendered_previews": {
+    "render_status": "rendered_pdf_and_png",
+    "pdf_path": "/app/output/preview/presentation.pdf",
+    "slide_images": [
+      "/app/output/preview/slide_01.png",
+      "/app/output/preview/slide_02.png",
+      "/app/output/preview/slide_03.png",
+      "/app/output/preview/slide_04.png",
+      "/app/output/preview/slide_05.png"
+    ],
+    "blank_slides": [],
+    "clipped_slides": []
+  },
+  "change_records": [
+    {
+      "kind": "deck_load",
+      "target": "inputs/institutional_template.pptx",
+      "detail": "Loaded template with 7 layout(s)",
+      "reason": "create_from_template mode"
+    },
+    {
+      "kind": "create_slide",
+      "target": "slide:0",
+      "detail": "Created slide (title) using layout 'Title Slide'",
+      "reason": "Build from deck_plan.json"
+    }
+  ],
+  "uncertainty": []
+}

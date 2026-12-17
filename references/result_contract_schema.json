@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/hg1048596-pixel/ppt-c7b80f0d-academic-ppt-skill/references/result_contract_schema.json",
+  "title": "Academic PPT Output Result Contract Schema",
+  "description": "Schema for /app/output/result.json produced by audit_and_export.py, preserving all original output_contract fields via additionalProperties: true.",
+  "type": "object",
+  "required": [
+    "case_id",
+    "status",
+    "sources",
+    "evidence_map",
+    "uncertainty",
+    "change_records"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "failed"]
+    },
+    "pptx_path": {
+      "type": ["string", "null"]
+    },
+    "deliverables": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "pptx_path": { "type": ["string", "null"] },
+        "pdf_path": { "type": ["string", "null"] },
+        "slide_images": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "doc_id": { "type": "string" },
+          "path": { "type": "string" },
+          "format": { "type": "string" },
+          "sha256": { "type": ["string", "null"] },
+          "status": { "type": "string" },
+          "extractor_used": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "evidence_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slide_index", "role", "assertion_headline", "evidence"],
+        "additionalProperties": true,
+        "properties": {
+          "slide_index": { "type": "integer", "minimum": 0 },
+          "role": { "type": "string" },
+          "assertion_headline": { "type": "string" },
+          "evidence": { "type": "array" },
+          "cited_figures": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "cited_tables": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "speaker_notes_summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "properties": {
+          "slide_index": { "type": "integer", "minimum": 0 },
+          "has_notes": { "type": "boolean" },
+          "jaccard_with_slide": { "type": ["number", "null"] },
+          "ngram4_overlap_with_slide": { "type": ["number", "null"] }
+        }
+      }
+    },
+    "validation_summary": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "valid": { "type": "boolean" },
+        "error_count": { "type": "integer", "minimum": 0 },
+        "warning_count": { "type": "integer", "minimum": 0 },
+        "issues": { "type": "array" }
+      }
+    },
+    "audit_metrics": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "pptx_valid_archive": { "type": "boolean" },
+        "slide_count": { "type": "integer", "minimum": 0 },
+        "file_size_bytes": { "type": "integer", "minimum": 0 },
+        "overflow_count": { "type": "integer", "minimum": 0 },
+        "collision_count": { "type": "integer", "minimum": 0 },
+        "render_status": { "type": "string" }
+      }
+    },
+    "rendered_previews": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "render_status": { "type": "string" },
+        "pdf_path": { "type": ["string", "null"] },
+        "slide_images": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "blank_slides": {
+          "type": "array",
+          "items": { "type": "integer" }
+        },
+        "clipped_slides": {
+          "type": "array",
+          "items": { "type": "integer" }
+        }
+      }
+    },
+    "change_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "target", "detail", "reason"],
+        "additionalProperties": true,
+        "properties": {
+          "kind": { "type": "string" },
+          "target": { "type": "string" },
+          "detail": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": ["object", "string"],
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" },
+          "severity": { "type": "string" },
+          "scope": { "type": "string" },
+          "slide_index": { "type": ["integer", "null"] }
+        }
+      }
+    }
+  }
+}
